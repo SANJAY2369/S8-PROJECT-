@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREEN PULSE - Smart Waste Management Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="waste-reform.css">
+    <!-- Leaflet CSS for interactive maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div id="homepage" class="page active">
+        <div class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="badge">Real-Life Waste Management Solutions</p>
+                <h1 class="main-title">Manage Waste, <span class="accent">Save the Planet</span></h1>
+                <p class="subtitle">AI-powered platform connecting citizens, collectors, recyclers, and governments for a cleaner, greener future.</p>
+
+                <div class="hero-cta">
+                    <button class="btn-secondary" onclick="redirectToDashboards()">WELCOME</button>
+                </div>
+
+                <!-- stats row removed per request -->
+            </div>
+        </div>
+
+        <!-- features section removed per request -->
+
+        <div class="role-section">
+            <div class="role-header">
+                <h2>Choose Your Dashboard</h2>
+                <p>Select your role to access personalized waste management tools</p>
+            </div>
+
+            <div class="role-cards">
+                <div class="role-card">
+                    <img class="role-img" src="https://avatars.dicebear.com/api/avataaars/common-people.svg?background=%23e6f7ee" alt="citizen">
+                    <div class="role-icon">🍃</div>
+                    <h3>Common People</h3>
+                    <p>Schedule pickups, categorize waste, earn eco points</p>
+                    <a href="#" onclick="showLogin('citizen')" class="enter-link">Enter Dashboard →</a>
+                </div>
+                <div class="role-card">
+                    <img class="role-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=60" alt="ragman">
+                    <div class="role-icon">🚛</div>
+                    <h3>Ragman</h3>
+                    <p>AI-optimized routes, daily schedules, earnings tracker</p>
+                    <a href="#" onclick="showLogin('ragman')" class="enter-link">Enter Dashboard →</a>
+                </div>
+                <div class="role-card">
+                    <img class="role-img" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&q=60" alt="company">
+                    <div class="role-icon">🏭</div>
+                    <h3>Recycling Company</h3>
+                    <p>Monitor waste, manage marketplace, track performance</p>
+                    <a href="#" onclick="showLogin('company')" class="enter-link">Enter Dashboard →</a>
+                </div>
+                <div class="role-card">
+                    <img class="role-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=400&q=60" alt="government">
+                    <div class="role-icon">🏛️</div>
+                    <h3>Government Official</h3>
+                    <p>Platform analytics, approvals, city-wide monitoring</p>
+                    <a href="#" onclick="showLogin('government')" class="enter-link">Enter Dashboard →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- WASTE MANAGEMENT REFORM SYSTEM SECTION -->
+        
+        <!-- 1. National Waste Statistics Dashboard -->
+        <section class="waste-reform-section statistics-section">
+            <div class="section-header">
+                <h2>📊 National Waste Statistics Dashboard</h2>
+                <p>Data Source: Central Pollution Control Board (CPCB) & Council on Energy, Environment and Water (CEEW)</p>
+            </div>
+            <div class="stats-counter-grid">
+                <div class="counter-card">
+                    <div class="counter-value" data-target="170339">0</div>
+                    <p>TPD Waste Generated</p>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-value" data-target="156449">0</div>
+                    <p>TPD Collected</p>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-value" data-target="91511">0</div>
+                    <p>TPD Treated (54%)</p>
+                </div>
+                <div class="counter-card">
+                    <div class="counter-value" data-target="41455">0</div>
+                    <p>TPD Landfilled</p>
+                </div>
+                <div class="counter-card red-alert">
+                    <div class="counter-value" data-target="37373">0</div>
+                    <p>⚠️ TPD Unmanaged</p>
+                </div>
+            </div>
+            <div class="treatment-progress">
+                <h3>Waste Treatment Achievement</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 54%;"></div>
+                </div>
+                <p>54% of waste is treated | 46% gap remaining</p>
+            </div>
+        </section>
+
+        <!-- 2. Problem Analysis Section -->
+        <section class="waste-reform-section problem-section">
+            <div class="section-header">
+                <h2>⚠️ Critical Problem Analysis</h2>
+                <p>Environmental & Public Health Risks from Unmanaged Waste</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">🔥</div>
+                    <h3>Open Burning</h3>
+                    <p>Unaccounted waste burned in open areas causing air pollution and toxic fumes</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💧</div>
+                    <h3>Water Contamination</h3>
+                    <p>Waste disposal in water bodies and drains, polluting groundwater and rivers</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🚫</div>
+                    <h3>Drain Blockage</h3>
+                    <p>Plastic and hazardous waste clogging drainage systems causing floods</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🦠</div>
+                    <h3>Public Health Risk</h3>
+                    <p>Disease vectors, pathogen spread, and severe respiratory infections</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🌍</div>
+                    <h3>Soil Degradation</h3>
+                    <p>Landfill accumulation and improper disposal destroying agricultural land</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🐾</div>
+                    <h3>Ecosystem Damage</h3>
+                    <p>Wildlife harm from waste ingestion and habitat destruction</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Expected Solutions Framework -->
+        <section class="waste-reform-section solutions-section">
+            <div class="section-header">
+                <h2>🧭 Expected Solutions Framework</h2>
+                <p>9-Point Strategic Waste Management Reform</p>
+            </div>
+            <div class="accordion-container">
+                <!-- Solution 1: Mandatory Training -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>1️⃣ Mandatory Training for Every Citizen</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Similar to military training, mandatory Waste Management training for every citizen to ensure source segregation.</p>
+                            <ul>
+                                <li>✓ Physical training on waste types, segregation, composting</li>
+                                <li>✓ Distribution of 3-bin sets (dry, wet, hazardous)</li>
+                                <li>✓ Compost kit distribution to every household</li>
+                                <li>✓ App-based progress monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 2: Waste Worker Training -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>2️⃣ Phase-wise Training for All Waste Workers</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Comprehensive safety and skill development for waste collection workers.</p>
+                            <ul>
+                                <li>✓ Safety gear and PPE kit distribution</li>
+                                <li>✓ Occupational health training</li>
+                                <li>✓ Skill development modules</li>
+                                <li>✓ Certification and career advancement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 3: Green Champions -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <span>3️⃣ 🏆 GREEN CHAMPIONS – Area Monitoring Committee</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner" style="background: #d1fae5;">
+                            <p><strong>Decentralized monitoring at every waste management stage:</strong></p>
+                            <ul>
+                                <li>✓ Source segregation verification</li>
+                                <li>✓ Collection point monitoring</li>
+                                <li>✓ Transportation tracking</li>
+                                <li>✓ Treatment facility oversight</li>
+                                <li>✓ Disposal compliance checking</li>
+                            </ul>
+                            <p style="margin-top: 1rem; font-weight: bold; color: #059669;">One Green Champion per ward/residential area</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 4: Incentive Based -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>4️⃣ Incentive-Based Approach</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Reward bulk waste generators and buildings for proper segregation.</p>
+                            <ul>
+                                <li>✓ Recognition badges for compliance</li>
+                                <li>✓ Tax rebates for segregating entities</li>
+                                <li>✓ Eco-credit system</li>
+                                <li>✓ Corporate social responsibility tie-up</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 5: Waste Reporting Movement -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>5️⃣ "If You See Waste, Send Photo" Movement</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Inspired from Karnataka's Yadgir city model - Community participation through digital reporting.</p>
+                            <div class="waste-report-form">
+                                <input type="text" placeholder="Location name" id="reportLocation" style="display:block; width:100%; padding:0.5rem; margin-bottom:0.5rem; border-radius:4px; border:1px solid #e5e7eb;">
+                                <textarea placeholder="Describe waste issue" id="reportDescription" style="display:block; width:100%; padding:0.5rem; margin-bottom:0.5rem; border-radius:4px; border:1px solid #e5e7eb;" rows="3"></textarea>
+                                <button class="btn-primary" onclick="submitWasteReport()" style="width:100%;">📸 Submit Geo-tagged Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 6: Community Cleaning Day -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>6️⃣ Community Participation & Cleaning Days</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>One day monthly - all working staff engaged in public area cleaning.</p>
+                            <div style="margin-top: 1rem;">
+                                <p>Monthly Participation: <span id="participationCount" style="font-weight:bold; color:#10b981;">0</span> participants</p>
+                                <p style="margin-top: 0.5rem;"><button class="btn-secondary" onclick="incrementParticipation()" style="padding: 0.5rem 1rem;">+ Join This Month</button></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 7: Penalization System -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                        <span>7️⃣ Penalization System</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner" style="background: #fee2e2;">
+                            <p><strong>Enforcement for Non-Compliance:</strong></p>
+                            <ul>
+                                <li>⚠️ Fines for improper waste segregation</li>
+                                <li>⚠️ Service suspension for repeated violations</li>
+                                <li>⚠️ Legal action for hazardous waste dumping</li>
+                                <li>⚠️ Property penalties for open burning</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 8: Infrastructure -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>8️⃣ Waste Management Facilities in Every ULB</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <p>Universal infrastructure availability:</p>
+                            <ul>
+                                <li>✓ Biomethanization plants (biogas generation)</li>
+                                <li>✓ Waste-to-Energy plants</li>
+                                <li>✓ Recycling centres for all waste types</li>
+                                <li>✓ Online app-based scrap collection shops</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution 9: Digital Ecosystem -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)" style="background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);">
+                        <span>9️⃣ Complete Digital App-Based Ecosystem</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="content-inner" style="background: #eff6ff;">
+                            <p><strong>Comprehensive digital monitoring system:</strong></p>
+                            <ul>
+                                <li>✓ Training progress tracking dashboard</li>
+                                <li>✓ Real-time waste vehicle tracking</li>
+                                <li>✓ Recycling centre locator maps</li>
+                                <li>✓ Online compost kit shopping</li>
+                                <li>✓ Geo-tagged dumping site reporting</li>
+                                <li>✓ Citizen contribution scoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Waste Infrastructure Section -->
+        <section class="waste-reform-section infrastructure-section">
+            <div class="section-header">
+                <h2>🏗️ Waste Management Facilities Infrastructure</h2>
+                <p>Types of Processing Facilities Deployed Nationally</p>
+            </div>
+            <div class="facility-cards-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">♻️</div>
+                    <h3>Biomethanization Plants</h3>
+                    <p class="facility-stat">50.8 Lakhs</p>
+                    <p>Small biogas plants generating renewable energy from organic waste</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">⚡</div>
+                    <h3>Waste-to-Energy Plants</h3>
+                    <p class="facility-stat">249</p>
+                    <p>Converting waste into electricity and thermal energy</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">🌿</div>
+                    <h3>Biomass Power Plants</h3>
+                    <p class="facility-stat">819</p>
+                    <p>Generating power from biomass and organic materials</p>
+                </div>
+                <div class="facility-card">
+                    <div class="facility-icon">📦</div>
+                    <h3>Recycling Centres</h3>
+                    <p class="facility-stat">Expanding</p>
+                    <p>Multi-material recycling centres across all urban areas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Digital Ecosystem Monitoring -->
+        <section class="waste-reform-section digital-section">
+            <div class="section-header">
+                <h2>📱 Digital Monitoring Dashboard</h2>
+                <p>Complete Waste Lifecycle Tracking System</p>
+            </div>
+            <div class="digital-features-grid">
+                <div class="digital-feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Training Progress</h3>
+                    <p>Real-time citizen training completion tracking</p>
+                    <div class="mini-progress" style="background: #e5e7eb; height: 8px; border-radius: 4px; margin-top: 0.5rem; overflow: hidden;">
+                        <div style="background: #10b981; height: 100%; width: 62%;"></div>
+                    </div>
+                    <small>62% completion</small>
+                </div>
+                <div class="digital-feature">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Vehicle Tracking</h3>
+                    <p>Live waste collection vehicle location and route optimization</p>
+                    <div style="margin-top: 0.5rem; padding: 0.5rem; background: #e0f2fe; border-radius: 4px; font-size: 0.85rem;">
+                        <p>🗺️ 147 vehicles active today</p>
+                    </div>
+                </div>
+                <div class="digital-feature">
+                    <div class="feature-icon">📍</div>
+                    <h3>Facility Locator</h3>
+                    <p>Find nearest recycling centres and processing plants</p>
+                    <button class="btn-secondary" onclick="alert('Facility locator map activated')" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Find Facility</button>
+                </div>
+                <div class="digital-feature">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Eco-Product Shop</h3>
+                    <p>Buy compost kits, bins, and waste management supplies</p>
+                    <button class="btn-secondary" onclick="alert('Eco marketplace activated')" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Shop Now</button>
+                </div>
+                <div class="digital-feature">
+                    <div class="feature-icon">📸</div>
+                    <h3>Dump Report</h3>
+                    <p>Upload geo-tagged photos of illegal dumping sites</p>
+                    <button class="btn-secondary" onclick="alert('Dump report form activated')" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.9rem;">Report Now</button>
+                </div>
+                <div class="digital-feature">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Eco Score</h3>
+                    <p>Individual and community sustainability scoring system</p>
+                    <p style="margin-top: 0.5rem; font-weight: bold; color: #10b981; font-size: 1.2rem;">🏆 Your Score: 847 pts</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer (home only) -->
+        <footer class="site-footer">
+            <div class="footer-wave">
+                <svg viewBox="0 0 1200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 C300,100 900,0 1200,100 L1200,0 L0,0 Z" fill="#074f3d" opacity="0.95"></path></svg>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Shop GREEN PULSE</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Eco Bins</a></li>
+                        <li><a href="#">Compost Bags</a></li>
+                        <li><a href="#">Recycled Goods</a></li>
+                        <li><a href="#">Bulk Supplies</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Learn</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Waste Sorting</a></li>
+                        <li><a href="#">Composting</a></li>
+                        <li><a href="#">Recycling Tips</a></li>
+                        <li><a href="#">Health & Safety</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>More from GREEN PULSE</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-newsletter">
+                    <h4>Let's Stay Connected</h4>
+                    <p>Enter your email to get updates and a 10% welcome coupon.</p>
+                    <div class="footer-subscribe">
+                        <input id="footerEmail" type="email" placeholder="Your Email" aria-label="email">
+                        <button class="btn-primary" onclick="subscribeFooter()">Submit</button>
+                    </div>
+
+                    <div class="footer-socials" aria-label="social links">
+                        <a href="#" class="social" title="Facebook">F</a>
+                        <a href="#" class="social" title="Twitter">T</a>
+                        <a href="#" class="social" title="Instagram">I</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p>&copy; 2026 GREEN PULSE. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Online Mart removed per request -->
+
+    <!-- dashboardsPage removed (now served as standalone dashboards.html) -->
+
+    <div id="loginPage" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-grid">
+                    <div class="auth-side">
+                        <h2>Welcome to GREEN PULSE</h2>
+                        <p>Manage pickups, access role-specific dashboards and contribute to a cleaner city. Sign in to continue or create a new account.</p>
+                        <div class="auth-illustration">
+                            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=60" alt="green" />
+                        </div>
+                    </div>
+
+                    <div class="auth-forms">
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                            <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                        </div>
+
+                        <form id="loginForm" class="auth-form">
+                            <label class="input-label">Email</label>
+                            <input type="email" id="loginEmail" placeholder="you@domain.com" required>
+                            <label class="input-label">Password</label>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                            <label class="input-label hidden" id="loginSecretLabel">Secret Code</label>
+                            <input type="password" id="loginSecret" class="hidden" placeholder="Enter secret code">
+                            <div class="auth-actions">
+                                <button type="submit" class="btn-primary">Login</button>
+                                <button type="button" class="btn-secondary" onclick="showPage('homepage')">Back</button>
+                            </div>
+                            <p class="error-message" id="loginError"></p>
+                        </form>
+
+                        <form id="registerForm" class="auth-form hidden">
+                            <label class="input-label">Full name</label>
+                            <input type="text" id="registerName" placeholder="Your full name" required>
+                            <label class="input-label">Email</label>
+                            <input type="email" id="registerEmail" placeholder="you@domain.com" required>
+                            <label class="input-label">Password</label>
+                            <input type="password" id="registerPassword" placeholder="Choose a password" required>
+                            <label class="input-label">Phone</label>
+                            <input type="tel" id="registerPhone" placeholder="+91 9xxxxxxxxx" required>
+                            <label class="input-label">Role</label>
+                            <select id="registerRole" required>
+                                <option value="">Select Role</option>
+                                <option value="citizen">Common People</option>
+                                <option value="ragman">Ragman</option>
+                                <option value="company">Recycling Company</option>
+                                <option value="government">Government Official</option>
+                            </select>
+                            <label class="input-label hidden" id="registerSecretLabel">Secret Code</label>
+                            <input type="password" id="registerSecret" class="hidden" placeholder="Enter secret code">
+                            <div class="auth-actions">
+                                <button type="submit" class="btn-primary">Create account</button>
+                                <button type="button" class="btn-secondary" onclick="switchAuthTab('login')">Have an account?</button>
+                            </div>
+                            <p class="error-message" id="registerError"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="citizenDashboard" class="page dashboard-page">
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="logo">GREEN PULSE</div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" onclick="showSection('schedulePickup')">📅 Schedule Pickup</a>
+                    <a href="#" class="nav-item" onclick="showSection('categorization')">🗂️ Waste Categories</a>
+                    <a href="#" class="nav-item" onclick="showSection('guidelines')">📘 Guidelines</a>
+                    <a href="#" class="nav-item" onclick="showSection('marketplace')">🛒 Marketplace</a>
+                    <!-- new Who I Am section before profile -->
+                    <a href="#" class="nav-item" onclick="showSection('whoIAm')">🧑‍💻 Who I Am</a>
+                    <a href="#" class="nav-item" onclick="showSection('citizenProfile')">👤 Profile</a>
+                </nav>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </aside>
+
+            <main class="dashboard-content">
+                <div class="dashboard-header">
+                    <h1>Welcome, <span id="citizenName"></span></h1>
+                    <p>Manage your waste responsibly</p>
+                </div>
+
+                <section id="schedulePickup" class="content-section active">
+                    <h2>Schedule Pickup</h2>
+                    <div class="card">
+                        <form id="pickupForm">
+                            <div class="form-group">
+                                <label>Pickup Date</label>
+                                <input type="date" id="pickupDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Time Slot</label>
+                                <select id="pickupTime" required>
+                                    <option value="">Select Time</option>
+                                    <option value="08:00-10:00">08:00 - 10:00 AM</option>
+                                    <option value="10:00-12:00">10:00 - 12:00 PM</option>
+                                    <option value="14:00-16:00">02:00 - 04:00 PM</option>
+                                    <option value="16:00-18:00">04:00 - 06:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Waste Type</label>
+                                <select id="pickupWasteType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Wet Waste">Wet Waste</option>
+                                    <option value="Dry Waste">Dry Waste</option>
+                                    <option value="Recyclable">Recyclable</option>
+                                    <option value="Hazardous">Hazardous</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea id="pickupAddress" rows="3" required placeholder="Click on the map to pick a location or enter an address"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pick a location on map</label>
+                                <div id="pickupMap" style="height:300px;border-radius:8px;overflow:hidden;margin-bottom:0.5rem"></div>
+                                <div style="display:flex;gap:0.5rem;align-items:center">
+                                    <button type="button" class="btn-secondary" onclick="useMyLocation()">Use my location</button>
+                                    <small style="color:var(--text-gray)">Click map to place marker. Address will update automatically.</small>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Schedule Pickup</button>
+                        </form>
+                    </div>
+
+                    <div class="notifications" id="notifications" style="margin-bottom:1.5rem;"></div>
+                    <div class="scheduled-pickups">
+                        <h3>Your Scheduled Pickups</h3>
+                        <div id="pickupsList"></div>
+                    </div>
+                </section>
+
+                <section id="categorization" class="content-section">
+                    <h2>Waste Categorization</h2>
+                    <div class="waste-categories">
+                        <div class="category-card" onclick="showCategoryInfo('wet')">
+                            <div class="category-icon">🍎</div>
+                            <h3>Wet Waste</h3>
+                            <p>Click to learn more</p>
+                        </div>
+                        <div class="category-card" onclick="showCategoryInfo('dry')">
+                            <div class="category-icon">📄</div>
+                            <h3>Dry Waste</h3>
+                            <p>Click to learn more</p>
+                        </div>
+                        <div class="category-card" onclick="showCategoryInfo('recyclable')">
+                            <div class="category-icon">♻️</div>
+                            <h3>Recyclable</h3>
+                            <p>Click to learn more</p>
+                        </div>
+                        <div class="category-card" onclick="showCategoryInfo('hazardous')">
+                            <div class="category-icon">⚠️</div>
+                            <h3>Hazardous</h3>
+                            <p>Click to learn more</p>
+                        </div>
+                    </div>
+                    <div id="categoryInfo" class="card hidden">
+                        <h3 id="categoryTitle"></h3>
+                        <p id="categoryDescription"></p>
+                    </div>
+                </section>
+
+                <section id="guidelines" class="content-section">
+                    <h2>Waste Management Guidelines</h2>
+                    <div class="guidelines-grid">
+                        <div class="card">
+                            <h3>Do's</h3>
+                            <ul class="guideline-list">
+                                <li>Segregate waste at source</li>
+                                <li>Rinse containers before disposal</li>
+                                <li>Compost organic waste</li>
+                                <li>Reuse items when possible</li>
+                                <li>Use eco-friendly bags</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Don'ts</h3>
+                            <ul class="guideline-list">
+                                <li>Mix different waste types</li>
+                                <li>Burn plastic waste</li>
+                                <li>Litter in public places</li>
+                                <li>Dispose hazardous waste improperly</li>
+                                <li>Use single-use plastics</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="marketplace" class="content-section">
+                    <h2>Eco Marketplace</h2>
+                    <div class="marketplace-header">
+                        <button class="btn-secondary" onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+                    </div>
+                    <div id="productsList" class="products-grid"></div>
+                </section>
+
+                <!-- Who I Am section added -->
+                <section id="whoIAm" class="content-section">
+                    <h2>Who I Am</h2>
+                    <div class="card">
+                        <p>Upload a photo of e-waste material (e.g., plastic, metal, etc.)</p>
+                        <div class="form-group">
+                            <input type="file" id="ewasteImage" accept="image/*">
+                        </div>
+                        <button class="btn-primary" onclick="analyzeEWaste()">AI Analysis</button>
+                        <div id="analysisResult" class="analysis-result" style="margin-top:1rem;color:var(--text-dark);"></div>
+                    </div>
+                </section>
+
+                <section id="citizenProfile" class="content-section">
+                    <h2>Profile</h2>
+                    <div class="card">
+                        <div class="profile-info">
+                            <p><strong>Name:</strong> <span id="profileName"></span></p>
+                            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                            <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+                            <p><strong>Role:</strong> Common People</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="ragmanDashboard" class="page dashboard-page">
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="logo">GREEN PULSE</div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" onclick="showSection('dailyPickups')">📅 Daily Pickups</a>
+                    <a href="#" class="nav-item" onclick="showSection('routeOptimization')">🗺️ Route Optimization</a>
+                    <a href="#" class="nav-item" onclick="showSection('ragmanProfile')">👤 Profile</a>
+                </nav>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </aside>
+
+            <main class="dashboard-content">
+                <div class="dashboard-header">
+                    <h1>Welcome, <span id="ragmanName"></span></h1>
+                    <p>Manage your collection routes</p>
+                </div>
+
+                <section id="dailyPickups" class="content-section active">
+                    <h2>Today's Pickups</h2>
+                    <div id="ragmanMessage" style="color:var(--text-dark);margin-bottom:0.5rem;"></div>
+                    <div id="ragmanPickupsList"></div>
+                </section>
+
+                <section id="routeOptimization" class="content-section">
+                    <h2>AI Route Optimization</h2>
+                    <button class="btn-primary" onclick="optimizeRoute()">Generate Optimized Route</button>
+                    <div id="optimizedRoute" class="card hidden">
+                        <h3>✅ AI Optimized Route Generated Successfully</h3>
+                        <div id="routeList"></div>
+                    </div>
+                </section>
+
+                <section id="ragmanProfile" class="content-section">
+                    <h2>Profile</h2>
+                    <div class="card">
+                        <div class="profile-info">
+                            <p><strong>Name:</strong> <span id="ragmanProfileName"></span></p>
+                            <p><strong>Email:</strong> <span id="ragmanProfileEmail"></span></p>
+                            <p><strong>Phone:</strong> <span id="ragmanProfilePhone"></span></p>
+                            <p><strong>Role:</strong> Ragman</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="companyDashboard" class="page dashboard-page">
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="logo">GREEN PULSE</div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" onclick="showSection('incomingWaste')">📦 Incoming Waste</a>
+                    <a href="#" class="nav-item" onclick="showSection('marketplaceManagement')">🛒 Marketplace</a>
+                    <a href="#" class="nav-item" onclick="showSection('companyAnalytics')">📊 Analytics</a>
+                    <a href="#" class="nav-item" onclick="showSection('companyProfile')">👤 Profile</a>
+                </nav>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </aside>
+
+            <main class="dashboard-content">
+                <div class="dashboard-header">
+                    <h1>Welcome, <span id="companyName"></span></h1>
+                    <p>Manage recycling operations</p>
+                </div>
+
+                <section id="incomingWaste" class="content-section active">
+                    <h2>Incoming Waste Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="wetWasteCount">0</h3>
+                            <p>Wet Waste Pickups</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="dryWasteCount">0</h3>
+                            <p>Dry Waste Pickups</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="recyclableCount">0</h3>
+                            <p>Recyclable Pickups</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="hazardousCount">0</h3>
+                            <p>Hazardous Pickups</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="marketplaceManagement" class="content-section">
+                    <h2>Marketplace Management</h2>
+                    <div class="card">
+                        <h3>Add New Product</h3>
+                        <form id="productForm">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Price</label>
+                                <input type="number" id="productPrice" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Recycled Bags">Recycled Bags</option>
+                                    <option value="Compost">Compost</option>
+                                    <option value="Recycled Paper">Recycled Paper</option>
+                                    <option value="Eco Products">Eco Products</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="productDescription" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Add Product</button>
+                        </form>
+                    </div>
+
+                    <div class="products-management">
+                        <h3>Your Products</h3>
+                        <div id="companyProductsList"></div>
+                    </div>
+                </section>
+
+                <section id="companyAnalytics" class="content-section">
+                    <h2>Analytics</h2>
+                    <div class="card">
+                        <h3>Waste Processing Overview</h3>
+                        <div class="chart-container" id="wasteChart"></div>
+                    </div>
+                </section>
+
+                <section id="companyProfile" class="content-section">
+                    <h2>Profile</h2>
+                    <div class="card">
+                        <div class="profile-info">
+                            <p><strong>Name:</strong> <span id="companyProfileName"></span></p>
+                            <p><strong>Email:</strong> <span id="companyProfileEmail"></span></p>
+                            <p><strong>Phone:</strong> <span id="companyProfilePhone"></span></p>
+                            <p><strong>Role:</strong> Recycling Company</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="governmentDashboard" class="page dashboard-page">
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="logo">GREEN PULSE</div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active" onclick="showSection('platformMonitoring')">📊 Monitoring</a>
+                    <a href="#" class="nav-item" onclick="showSection('approvals')">✅ Approvals</a>
+                    <a href="#" class="nav-item" onclick="showSection('govAnalytics')">📈 Analytics</a>
+                    <a href="#" class="nav-item" onclick="showSection('govProfile')">👤 Profile</a>
+                </nav>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </aside>
+
+            <main class="dashboard-content">
+                <div class="dashboard-header">
+                    <h1>Welcome, <span id="govName"></span></h1>
+                    <p>Monitor platform activity</p>
+                </div>
+
+                <section id="platformMonitoring" class="content-section active">
+                    <h2>Platform Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Registered Users</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalPickups">0</h3>
+                            <p>Total Pickups</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Marketplace Products</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="pendingApprovals">0</h3>
+                            <p>Pending Approvals</p>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-top:1.5rem;">
+                        <h3>All Scheduled Pickups</h3>
+                        <table class="info-table" id="allPickupsTable" style="width:100%;border-collapse:collapse;">
+                            <thead>
+                                <tr><th>Date</th><th>Time</th><th>Customer</th><th>Address</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <!-- filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="approvals" class="content-section">
+                    <h2>User Approvals</h2>
+                    <div id="approvalsList"></div>
+                </section>
+
+                <section id="govAnalytics" class="content-section">
+                    <h2>Waste Distribution Analytics</h2>
+                    <div class="card">
+                        <h3>Waste Category Distribution</h3>
+                        <div class="chart-container" id="govWasteChart"></div>
+                    </div>
+                </section>
+
+                <section id="govProfile" class="content-section">
+                    <h2>Profile</h2>
+                    <div class="card">
+                        <div class="profile-info">
+                            <p><strong>Name:</strong> <span id="govProfileName"></span></p>
+                            <p><strong>Email:</strong> <span id="govProfileEmail"></span></p>
+                            <p><strong>Phone:</strong> <span id="govProfilePhone"></span></p>
+                            <p><strong>Role:</strong> Government Official</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: <span id="cartTotal">₹0.00</span></h3>
+                <button class="btn-primary" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="reform-functions.js"></script>
+    <div id="helpAssistant" class="assistant">
+        <button class="assistant-toggle" onclick="toggleAssistant()">❔</button>
+        <div class="assistant-window hidden">
+            <div class="assistant-header">
+                <h3>GREEN PULSE Assistant</h3>
+                <button onclick="toggleAssistant()">×</button>
+            </div>
+            <div class="assistant-body" id="assistantMessages">
+                <div class="assistant-bot">Hi — I can help you learn how to use GREEN PULSE. Try the suggestions below or ask a question about scheduling, registering, or the marketplace.</div>
+            </div>
+            <div class="assistant-input">
+                <input type="text" id="assistantInput" placeholder="Ask how to use the site...">
+                <button onclick="assistantSendMessage()">Ask</button>
+            </div>
+            <div class="assistant-suggestions">
+                <button onclick="assistantSuggest('How do I schedule a pickup?')">How to schedule</button>
+                <button onclick="assistantSuggest('How do I register?')">Register</button>
+                <button onclick="assistantSuggest('What is the marketplace?')">Marketplace</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer moved into homepage; removed from global position -->
+</body>
+</html>
